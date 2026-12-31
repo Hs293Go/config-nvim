@@ -248,15 +248,6 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
--- rust: rustfmt-style 100-col width; stop auto-wrapping text/comments
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = "rust",
-	callback = function()
-		vim.opt_local.textwidth = 100
-		vim.opt_local.formatoptions:remove({ "t", "c" })
-	end,
-})
-
 -- Block the global `;` -> `:` remap inside snacks terminal buffers
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "snacks_terminal" },
